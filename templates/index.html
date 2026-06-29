@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Tareas</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 22px; margin-bottom: 24px; }
+    .form-agregar { display: flex; gap: 8px; margin-bottom: 32px; }
+    .form-agregar input { flex: 1; padding: 8px 12px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; }
+    .form-agregar button { padding: 8px 16px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .tarea { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .estado { font-size: 18px; width: 24px; text-align: center; }
+    .nombre { flex: 1; font-size: 15px; }
+    .nombre.completada { text-decoration: line-through; color: #999; }
+    .btn-completar { padding: 4px 12px; font-size: 13px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; background: white; }
+    .sin-tareas { color: #999; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Gestor de Tareas</h1>
+
+  <form class="form-agregar" method="POST" action="/agregar">
+    <input type="text" name="nombre" placeholder="Nueva tarea..." required>
+    <button type="submit">Agregar</button>
+  </form>
+
+  {% if tareas %}
+    {% for i, tarea in enumerate(tareas) %}
+      <div class="tarea">
+        <span class="estado">{% if tarea.completada %}✓{% else %}■{% endif %}</span>
+        <span class="nombre {% if tarea.completada %}completada{% endif %}">
+          {{ i + 1 }}. {{ tarea.nombre }}
+        </span>
+        {% if not tarea.completada %}
+          <form method="POST" action="/completar/{{ i + 1 }}">
+            <button class="btn-completar" type="submit">Completar</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="sin-tareas">No hay tareas.</p>
+  {% endif %}
+</body>
+</html>
